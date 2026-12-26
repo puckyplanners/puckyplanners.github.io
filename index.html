@@ -47,8 +47,8 @@ main{max-width:860px;margin:auto;padding:22px 10px 44px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
 .bar button{min-height:46px;padding:0 18px;border-radius:99px;border:1px solid var(--cherry);background:transparent;color:var(--cherry)}
 .bar #choose{background:var(--wine);border-color:var(--wine);color:#fff}
-#count{font-weight:700}#say{min-height:24px}.now{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;text-align:center;min-height:44px;margin-top:14px}.now button{min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--pink);color:var(--wine)}
-@media(max-width:600px){#board{gap:4px}#board button{font-size:13px;padding:7px 1px;border-radius:10px;min-height:116px}.card{padding-inline:6px;border-radius:18px}main{padding-inline:6px}.top{grid-template-columns:44px minmax(0,1fr) 44px}.how{padding-inline:8px}.bar{justify-content:center}#count{width:100%;text-align:center}}
+#count{font-weight:700}#say{min-height:24px;margin-top:14px;text-align:center}.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.bar #share{background:var(--pink)}.bar [hidden]{display:none}
+@media(max-width:600px){#board{gap:4px}#board button{font-size:13px;padding:7px 1px;border-radius:10px;min-height:116px}.card{padding-inline:6px;border-radius:18px}main{padding-inline:6px}.top{grid-template-columns:44px minmax(0,1fr) 44px}.how{padding-inline:8px}.bar{justify-content:center}.bar button{font-size:13px;padding:0 9px}.btns{gap:5px}#count{width:100%;text-align:center}}
 </style>
 <main>
   <p class="brand">PuckyPlanners</p>
@@ -56,8 +56,8 @@ main{max-width:860px;margin:auto;padding:22px 10px 44px}
     <div class="top"><svg aria-hidden="true"><use href="#cherry"/></svg><h1>Self-care <em>bingo</em></h1><svg aria-hidden="true"><use href="#cherry"/></svg></div>
     <p class="how">Do one small thing, then click its square. Any order, any day. Complete a row of five for bingo!</p>
     <div id="board" role="group" aria-label="Bingo board, three rows of five"></div>
-    <div class="bar"><span id="count">0 of 15 done</span><span><button id="choose">Pick one for me</button> <button id="reset">Start over</button></span></div>
-    <div class="now"><p id="say" role="status"></p><button id="share" hidden>Share this one</button></div>
+    <div class="bar"><span id="count">0 of 15 done</span><span class="btns"><button id="choose">Pick one for me</button><button id="share" hidden>Share this one</button><button id="reset">Start over</button></span></div>
+    <p id="say" role="status"></p>
   </section>
 </main>
 
@@ -87,18 +87,20 @@ footer{padding:30px 16px;text-align:center}footer a{color:var(--cherry);font-wei
 <style>
 dialog{border:0;border-radius:24px;background:var(--paper);color:var(--wine);max-width:420px;width:calc(100% - 32px);padding:32px 24px;text-align:center}
 dialog::backdrop{background:#4a0714b3}
-dialog svg{width:96px;height:88px}dialog h2{font-size:40px;margin:8px 0}dialog p{margin-bottom:20px}
+dialog .x{position:absolute;top:8px;right:8px;width:44px;height:44px;min-height:0;margin:0;padding:0;display:grid;place-items:center;border-radius:50%;color:var(--wine)}dialog .x:hover{background:var(--pink)}dialog .x svg{width:18px;height:18px}
+dialog>svg{width:96px;height:88px}dialog h2{font-size:40px;margin:8px 0}dialog p{margin-bottom:20px}
 dialog button{display:block;margin:12px auto 0;min-height:44px;background:none;border:0;color:var(--cherry);text-decoration:underline}
 </style>
-<dialog id="win" aria-labelledby="wt"><svg aria-hidden="true"><use href="#cherry"/></svg><h2 id="wt">You got a bingo!</h2><p id="wp">Five small, lovely things. Want more? The full pack has three boards and 90 challenges.</p><a class="buy" data-ev="payhip-pack-bingo" href="https://payhip.com/b/S6u8H">Get all three boards for $1.99</a><button id="brag">Share my bingo</button><button id="stay">Keep playing</button></dialog>
+<dialog id="win" aria-labelledby="wt"><button class="x" id="stay" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><svg aria-hidden="true"><use href="#cherry"/></svg><h2 id="wt">You got a bingo!</h2><p id="wp">Five small, lovely things. Want more? The full pack has three boards and 90 challenges.</p><a class="buy" data-ev="payhip-pack-bingo" href="https://payhip.com/b/S6u8H">Get all three boards for $1.99</a><button id="brag">Share my bingo</button></dialog>
 <style>
-#card{padding:20px}#card h2{font-size:28px;margin:0 0 12px}#card img{display:block;width:min(100%,38vh);aspect-ratio:4/5;margin:0 auto 14px;border-radius:14px;border:1px solid var(--line);background:var(--blush)}
+#card{padding:20px}#card h2{font-size:28px;margin:4px 40px 14px}#card img{display:block;width:min(100%,38vh);aspect-ratio:4/5;margin:0 auto 14px;border-radius:14px;border:1px solid var(--line);background:var(--blush)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-dialog .acts button,dialog .acts a{display:inline-flex;align-items:center;margin:0;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--cherry);color:var(--cherry);background:none;text-decoration:none;font:600 16px/1.2 Figtree,system-ui,sans-serif}
+dialog .acts button,dialog .acts a{display:inline-flex;align-items:center;margin:0;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--cherry);color:var(--cherry);background:none;text-decoration:none;font:600 14px/1.2 Figtree,system-ui,sans-serif;padding:0 14px;white-space:nowrap}
+@media(max-width:440px){#card{padding:18px 10px}dialog .acts button,dialog .acts a{font-size:13px;padding:0 6px}.acts{gap:4px;flex-wrap:nowrap}.acts>*{flex:1 1 auto;justify-content:center}}
 dialog .acts #send{background:var(--cherry);color:#fff}.acts [hidden]{display:none!important}
-#card .note{font-size:14px;margin:10px 0 0;min-height:21px}
+#card .note{font-size:14px;margin:10px 0 0}#card .note:empty{display:none}
 </style>
-<dialog id="card" aria-labelledby="ct"><h2 id="ct">Your card is ready</h2><img id="pic" alt=""><div class="acts"><button id="send" hidden>Share image</button><a id="save" download="puckyplanners-bingo.png">Download</a><button id="copy">Copy text</button><a id="threads" target="_blank" rel="noopener">Post on Threads</a></div><p class="note" id="note" role="status"></p><button id="shut">Close</button></dialog>
+<dialog id="card" aria-labelledby="ct"><button class="x" id="shut" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><h2 id="ct">Your card is ready</h2><img id="pic" alt=""><div class="acts"><a id="save" download="puckyplanners-bingo.png">Download</a><a id="threads" target="_blank" rel="noopener">Share on Threads</a><button id="send" hidden>Share image</button></div><p class="note" id="note" role="status"></p></dialog>
 
 <script>
 {
@@ -155,7 +157,6 @@ $('brag').addEventListener('click',()=>{$('win').close();const all=done.length==
 $('send').addEventListener('click',async()=>{try{await navigator.share({files:[file],text:words});hit('share-sent')}catch(e){if(e.name!=='AbortError')$('note').textContent='Sharing did not open here. Try Download instead.'}});
 $('save').addEventListener('click',()=>hit('share-download'));
 $('threads').addEventListener('click',()=>hit('share-threads'));
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(words);$('note').textContent='Copied, link included.';hit('share-copy')}catch(e){$('note').textContent=words}});
 $('shut').addEventListener('click',()=>$('card').close());
 $('stay').addEventListener('click',()=>$('win').close());
 draw();
