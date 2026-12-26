@@ -94,7 +94,7 @@ dialog button{display:block;margin:12px auto 0;min-height:44px;background:none;b
 
 <script>
 {
-const items=['Use your favorite mug','Read five pages','Wear a ribbon','Write a love note to yourself','Make a playlist','Set the table for one','Take a golden hour photo','Try a new hairstyle','Draw a tiny heart','Dance to one song','Dress up for dinner at home','Watch the sunset','Plate your favorite snack','Leave a sweet note','Read a poem'];
+const items=['Use your favorite mug','Read five pages','Wear a ribbon','Write a love note to yourself','Make a playlist','Set the table for one','Take a golden hour photo','Try a new hairstyle','Draw a tiny heart for someone you love','Dance to one song','Dress up for dinner at home','Watch the sunset','Plate your favorite snack','Leave a sweet note','Read a poem'];
 const KEY='pucky-free-bingo',$=id=>document.getElementById(id);
 let done=[],sure=false;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))done=s.filter(n=>Number.isInteger(n)&&n>=0&&n<15)}catch(e){}
