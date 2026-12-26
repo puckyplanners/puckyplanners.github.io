@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free self-care bingo</title>
+<meta name="claude:search" content="A free, playable self-care bingo board by PuckyPlanners. Click a square, do one small cozy thing, and complete a row of five for bingo. Pink and cherry red stationery look, with saved progress and a link to the full 90-challenge pack. Also known as a wellness challenge or gentle habit game.">
+<meta name="description" content="A free cozy bingo board with 15 tiny self-care challenges. No streaks, no account. Play it right in your browser.">
+<meta property="og:title" content="Free self-care bingo by PuckyPlanners">
+<meta property="og:description" content="15 tiny cozy challenges. No streaks, no account. Play it in your browser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap">
+<style>
+:root{color-scheme:light;--blush:#fbe6e4;--pink:#fbdde1;--paper:#fffcf7;--wine:#4a0714;--cherry:#a01c3c;--line:#d58b9b;--sage:#e4ebd5;--leaf:#40592f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blush);color:var(--wine);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+p{margin:0}
+button,.buy{font:600 16px/1.2 Figtree,system-ui,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.buy{display:inline-block;background:var(--cherry);color:#fff;text-decoration:none;padding:15px 26px;border-radius:99px}
+.buy:hover{background:var(--wine)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cherry" viewBox="0 0 80 74"><path d="M46 8C32 20 22 32 20 48M46 8c4 12 8 20 14 32" fill="none" stroke="#6d8147" stroke-width="3" stroke-linecap="round"/><path d="M46 8C34-2 18 2 8 14c14 6 28 4 38-6z" fill="#7b9152"/><circle cx="20" cy="56" r="16" fill="#a01c3c"/><circle cx="60" cy="50" r="16" fill="#8c1532"/><path d="M11 53a10 10 0 0 1 7-8M51 47a10 10 0 0 1 7-8" fill="none" stroke="#f3b3c0" stroke-width="3" stroke-linecap="round"/></symbol></svg>
+
+<style>
+main{max-width:860px;margin:auto;padding:22px 10px 44px}
+.brand{text-align:center;font:italic 500 21px "Playfair Display",Georgia,serif;margin-bottom:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px 14px 20px;box-shadow:0 14px 34px #a01c3c24}
+.top{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;text-align:center;gap:6px}
+.top svg{width:100%;height:58px}.top svg:last-child{transform:scaleX(-1)}
+.top h1{font-size:clamp(32px,6vw,48px)}
+.how{text-align:center;margin:10px auto 18px;max-width:46ch}
+#board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#board button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;min-height:124px;padding:10px 6px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--wine);font-weight:400;transition:transform .15s,background .15s}
+#board button:nth-child(odd){background:var(--pink)}
+#board button:hover{transform:translateY(-2px)}
+#board small{font-size:13px;color:var(--cherry)}
+#board i{width:24px;height:24px;border:1.5px solid var(--cherry);border-radius:7px;background:#fff;display:grid;place-items:center}
+#board svg{width:16px;opacity:0}
+#board [aria-pressed=true] i{background:var(--cherry)}#board [aria-pressed=true] svg{opacity:1}
+#board [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--cherry)}
+#board .won{background:#f3b9c4!important}
+#board .pick{outline:4px solid var(--wine);outline-offset:1px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
+.bar button{min-height:46px;padding:0 18px;border-radius:99px;border:1px solid var(--cherry);background:transparent;color:var(--cherry)}
+.bar #choose{background:var(--wine);border-color:var(--wine);color:#fff}
+#count{font-weight:700}#say{min-height:24px;margin-top:12px;text-align:center}
+@media(max-width:600px){#board{gap:4px}#board button{font-size:13px;padding:7px 1px;border-radius:10px;min-height:116px}.card{padding-inline:6px;border-radius:18px}main{padding-inline:6px}.top{grid-template-columns:44px minmax(0,1fr) 44px}.how{padding-inline:8px}.bar{justify-content:center}#count{width:100%;text-align:center}}
+</style>
+<main>
+  <p class="brand">PuckyPlanners</p>
+  <section class="card">
+    <div class="top"><svg aria-hidden="true"><use href="#cherry"/></svg><h1>Self-care <em>bingo</em></h1><svg aria-hidden="true"><use href="#cherry"/></svg></div>
+    <p class="how">Do one small thing, then click its square. Any order, any day. Complete a row of five for bingo!</p>
+    <div id="board" role="group" aria-label="Bingo board, three rows of five"></div>
+    <div class="bar"><span id="count">0 of 15 done</span><span><button id="choose">Pick one for me</button> <button id="reset">Start over</button></span></div>
+    <p id="say" role="status"></p>
+  </section>
+</main>
+
+<style>
+.offer{background:var(--wine);color:#fff;padding:52px 16px}
+.offer>div{max-width:1000px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:36px;align-items:center}
+.offer h2{font-size:clamp(32px,5vw,46px)}.offer p{margin:14px 0 22px;max-width:46ch}
+.offer .buy{background:#fff;color:var(--wine)}.offer .buy:hover{background:var(--pink)}
+.packs{display:grid;gap:12px}
+.packs div{border-radius:16px;padding:16px 20px;color:var(--wine);background:var(--pink)}
+.packs div:nth-child(2){background:var(--sage);color:var(--leaf)}.packs div:nth-child(3){background:var(--paper)}
+.packs h3{font-size:24px;font-style:italic}.packs p{margin:4px 0 0}
+footer{padding:30px 16px;text-align:center}footer a{color:var(--cherry);font-weight:600}footer p+p{margin-top:8px;font-size:14px}
+</style>
+<section class="offer"><div>
+  <div><h2>Want more tiny things to look forward to?</h2>
+  <p>The full pack has three interactive boards and 90 challenges. It's one file that opens in your browser. No subscription, no account.</p>
+  <a class="buy" href="https://payhip.com/b/S6u8H">Get all 90 challenges for $2</a></div>
+  <div class="packs">
+    <div><h3>Cherry: romanticize your day</h3><p>This board, grown to 30 challenges</p></div>
+    <div><h3>Meadow: take it slow</h3><p>Watch a cloud drift, walk a new route</p></div>
+    <div><h3>Petal: be gentle with yourself</h3><p>Put on cozy socks, say no to an extra task</p></div>
+  </div>
+</div></section>
+<footer><p>Prefer paper? <a href="https://payhip.com/b/ImHGe">Get the free printable habit tracker</a></p><p>Your progress stays in this browser. PuckyPlanners never sees it.</p></footer>
+
+<style>
+dialog{border:0;border-radius:24px;background:var(--paper);color:var(--wine);max-width:420px;width:calc(100% - 32px);padding:32px 24px;text-align:center}
+dialog::backdrop{background:#4a0714b3}
+dialog svg{width:96px;height:88px}dialog h2{font-size:40px;margin:8px 0}dialog p{margin-bottom:20px}
+dialog button{display:block;margin:12px auto 0;min-height:44px;background:none;border:0;color:var(--cherry);text-decoration:underline}
+</style>
+<dialog id="win" aria-labelledby="wt"><svg aria-hidden="true"><use href="#cherry"/></svg><h2 id="wt">You got a bingo!</h2><p id="wp">Five small, lovely things. Want more? The full pack has three boards and 90 challenges.</p><a class="buy" href="https://payhip.com/b/S6u8H">Get all three boards for $2</a><button id="stay">Keep playing</button></dialog>
+
+<script>
+{
+const items=['Use your favorite mug','Read five pages','Wear a ribbon','Write a love note to yourself','Make a playlist','Set the table for one','Take a golden hour photo','Try a new hairstyle','Draw a tiny heart','Dance to one song','Dress up for dinner at home','Watch the sunset','Plate your favorite snack','Leave a sweet note','Read a poem'];
+const KEY='pucky-free-bingo',$=id=>document.getElementById(id);
+let done=[],sure=false;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))done=s.filter(n=>Number.isInteger(n)&&n>=0&&n<15)}catch(e){}
+$('board').innerHTML=items.map((t,i)=>`<button id="sq${i}" aria-pressed="false"><small>${i+1}</small><span>${t}</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8.5 6 12.5 14 4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></i></button>`).join('');
+const cells=[...$('board').children];
+const rows=()=>[0,1,2].filter(r=>[0,1,2,3,4].every(c=>done.includes(r*5+c)));
+const draw=()=>{const w=rows();cells.forEach((b,i)=>{b.setAttribute('aria-pressed',done.includes(i));b.classList.toggle('won',w.includes(Math.floor(i/5)))});$('count').textContent=`${done.length} of 15 done`;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const calm=()=>{sure=false;$('reset').textContent='Start over';cells.forEach(b=>b.classList.remove('pick'));$('say').textContent=''};
+cells.forEach((b,i)=>b.addEventListener('click',()=>{
+  calm();const before=rows().length;
+  done=done.includes(i)?done.filter(n=>n!==i):[...done,i];draw();
+  if(rows().length>before){const all=done.length===15;$('wt').textContent=all?'The whole board!':'You got a bingo!';$('wp').textContent=(all?'Fifteen small, lovely things.':'Five small, lovely things.')+' Want more? The full pack has three boards and 90 challenges.';$('win').showModal()}
+}));
+$('choose').addEventListener('click',()=>{calm();const left=cells.map((_,i)=>i).filter(i=>!done.includes(i));if(!left.length){$('say').textContent='You did them all. Rest counts too.';return}const n=left[Math.floor(Math.random()*left.length)];cells[n].classList.add('pick');$('say').textContent=`Today's tiny thing: ${items[n].toLowerCase()}.`});
+$('reset').addEventListener('click',()=>{if(!sure){calm();sure=true;$('reset').textContent='Yes, clear it';$('say').textContent='Clear every square?';return}done=[];calm();draw();$('say').textContent='Fresh board. Welcome back.'});
+$('stay').addEventListener('click',()=>$('win').close());
+draw();
+}
+</script>
+</body>
+</html>
