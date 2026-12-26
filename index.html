@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free self-care bingo</title>
-<meta name="claude:search" content="A free, playable self-care bingo board by PuckyPlanners. Click a square, do one small cozy thing, and complete a row of five for bingo. Pink and cherry red stationery look, with saved progress and a link to the full 90-challenge pack. Also known as a wellness challenge or gentle habit game.">
+<meta name="claude:search" content="A free, playable self-care bingo board by PuckyPlanners. Click a square, do one small cozy thing, and complete a row of five for bingo. Pink and cherry red stationery look, with saved progress shareable challenge cards and a link to the full 90-challenge pack. Also known as a wellness challenge or gentle habit game.">
 <meta name="description" content="A free cozy bingo board with 15 tiny self-care challenges. No streaks, no account. Play it right in your browser.">
 <meta property="og:title" content="Free self-care bingo by PuckyPlanners">
 <meta property="og:description" content="15 tiny cozy challenges. No streaks, no account. Play it in your browser.">
@@ -47,7 +47,7 @@ main{max-width:860px;margin:auto;padding:22px 10px 44px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
 .bar button{min-height:46px;padding:0 18px;border-radius:99px;border:1px solid var(--cherry);background:transparent;color:var(--cherry)}
 .bar #choose{background:var(--wine);border-color:var(--wine);color:#fff}
-#count{font-weight:700}#say{min-height:24px;margin-top:12px;text-align:center}
+#count{font-weight:700}#say{min-height:24px}.now{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;text-align:center;min-height:44px;margin-top:14px}.now button{min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--pink);color:var(--wine)}
 @media(max-width:600px){#board{gap:4px}#board button{font-size:13px;padding:7px 1px;border-radius:10px;min-height:116px}.card{padding-inline:6px;border-radius:18px}main{padding-inline:6px}.top{grid-template-columns:44px minmax(0,1fr) 44px}.how{padding-inline:8px}.bar{justify-content:center}#count{width:100%;text-align:center}}
 </style>
 <main>
@@ -57,7 +57,7 @@ main{max-width:860px;margin:auto;padding:22px 10px 44px}
     <p class="how">Do one small thing, then click its square. Any order, any day. Complete a row of five for bingo!</p>
     <div id="board" role="group" aria-label="Bingo board, three rows of five"></div>
     <div class="bar"><span id="count">0 of 15 done</span><span><button id="choose">Pick one for me</button> <button id="reset">Start over</button></span></div>
-    <p id="say" role="status"></p>
+    <div class="now"><p id="say" role="status"></p><button id="share" hidden>Share this one</button></div>
   </section>
 </main>
 
@@ -75,14 +75,14 @@ footer{padding:30px 16px;text-align:center}footer a{color:var(--cherry);font-wei
 <section class="offer"><div>
   <div><h2>Want more tiny things to look forward to?</h2>
   <p>The full pack has three interactive boards and 90 challenges. It's one file that opens in your browser. No subscription, no account.</p>
-  <a class="buy" href="https://payhip.com/b/S6u8H">Get all 90 challenges for $2</a></div>
+  <a class="buy" data-ev="payhip-pack-page" href="https://payhip.com/b/S6u8H">Get all 90 challenges for $1.99</a></div>
   <div class="packs">
     <div><h3>Cherry: romanticize your day</h3><p>This board, grown to 30 challenges</p></div>
     <div><h3>Meadow: take it slow</h3><p>Watch a cloud drift, walk a new route</p></div>
     <div><h3>Petal: be gentle with yourself</h3><p>Put on cozy socks, say no to an extra task</p></div>
   </div>
 </div></section>
-<footer><p>Prefer paper? <a href="https://payhip.com/b/ImHGe">Get the free printable habit tracker</a></p><p>Your progress stays in this browser. PuckyPlanners never sees it.</p></footer>
+<footer><p>Prefer paper? <a data-ev="payhip-free-printable" href="https://payhip.com/b/ImHGe">Get the free printable habit tracker</a></p><p id="priv">Your progress stays in this browser. PuckyPlanners never sees it.</p></footer>
 
 <style>
 dialog{border:0;border-radius:24px;background:var(--paper);color:var(--wine);max-width:420px;width:calc(100% - 32px);padding:32px 24px;text-align:center}
@@ -90,26 +90,73 @@ dialog::backdrop{background:#4a0714b3}
 dialog svg{width:96px;height:88px}dialog h2{font-size:40px;margin:8px 0}dialog p{margin-bottom:20px}
 dialog button{display:block;margin:12px auto 0;min-height:44px;background:none;border:0;color:var(--cherry);text-decoration:underline}
 </style>
-<dialog id="win" aria-labelledby="wt"><svg aria-hidden="true"><use href="#cherry"/></svg><h2 id="wt">You got a bingo!</h2><p id="wp">Five small, lovely things. Want more? The full pack has three boards and 90 challenges.</p><a class="buy" href="https://payhip.com/b/S6u8H">Get all three boards for $2</a><button id="stay">Keep playing</button></dialog>
+<dialog id="win" aria-labelledby="wt"><svg aria-hidden="true"><use href="#cherry"/></svg><h2 id="wt">You got a bingo!</h2><p id="wp">Five small, lovely things. Want more? The full pack has three boards and 90 challenges.</p><a class="buy" data-ev="payhip-pack-bingo" href="https://payhip.com/b/S6u8H">Get all three boards for $1.99</a><button id="brag">Share my bingo</button><button id="stay">Keep playing</button></dialog>
+<style>
+#card{padding:20px}#card h2{font-size:28px;margin:0 0 12px}#card img{display:block;width:min(100%,38vh);aspect-ratio:4/5;margin:0 auto 14px;border-radius:14px;border:1px solid var(--line);background:var(--blush)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+dialog .acts button,dialog .acts a{display:inline-flex;align-items:center;margin:0;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--cherry);color:var(--cherry);background:none;text-decoration:none;font:600 16px/1.2 Figtree,system-ui,sans-serif}
+dialog .acts #send{background:var(--cherry);color:#fff}.acts [hidden]{display:none!important}
+#card .note{font-size:14px;margin:10px 0 0;min-height:21px}
+</style>
+<dialog id="card" aria-labelledby="ct"><h2 id="ct">Your card is ready</h2><img id="pic" alt=""><div class="acts"><button id="send" hidden>Share image</button><a id="save" download="puckyplanners-bingo.png">Download</a><button id="copy">Copy text</button><a id="threads" target="_blank" rel="noopener">Post on Threads</a></div><p class="note" id="note" role="status"></p><button id="shut">Close</button></dialog>
 
 <script>
 {
 const items=['Use your favorite mug','Read five pages','Wear a ribbon','Write a love note to yourself','Make a playlist','Set the table for one','Take a golden hour photo','Try a new hairstyle','Draw a tiny heart for someone you love','Dance to one song','Dress up for dinner at home','Watch the sunset','Plate your favorite snack','Leave a sweet note','Read a poem'];
 const KEY='pucky-free-bingo',$=id=>document.getElementById(id);
-let done=[],sure=false;
+const SITE='https://puckyplanners.github.io';
+// Free analytics: write your GoatCounter code here (the name before .goatcounter.com). Empty = nothing is counted.
+const GOAT='puckyplanners';
+const hit=n=>{try{window.goatcounter?.count?.({path:n,title:n,event:true})}catch(e){}};
+if(GOAT){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${GOAT}.goatcounter.com/count`;document.head.append(g);$('priv').textContent='Your progress stays in this browser. We only count anonymous visits and clicks, never which squares you pick.'}
+document.querySelectorAll('[data-ev]').forEach(a=>a.addEventListener('click',()=>hit(a.dataset.ev)));
+let done=[],sure=false,cur=null,file=null,url='',words='',job=0;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s))done=s.filter(n=>Number.isInteger(n)&&n>=0&&n<15)}catch(e){}
 $('board').innerHTML=items.map((t,i)=>`<button id="sq${i}" aria-pressed="false"><small>${i+1}</small><span>${t}</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8.5 6 12.5 14 4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></i></button>`).join('');
 const cells=[...$('board').children];
 const rows=()=>[0,1,2].filter(r=>[0,1,2,3,4].every(c=>done.includes(r*5+c)));
 const draw=()=>{const w=rows();cells.forEach((b,i)=>{b.setAttribute('aria-pressed',done.includes(i));b.classList.toggle('won',w.includes(Math.floor(i/5)))});$('count').textContent=`${done.length} of 15 done`;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
-const calm=()=>{sure=false;$('reset').textContent='Start over';cells.forEach(b=>b.classList.remove('pick'));$('say').textContent=''};
+const calm=()=>{sure=false;$('reset').textContent='Start over';cells.forEach(b=>b.classList.remove('pick'));$('say').textContent='';$('share').hidden=true};
+const offer=(n,t)=>{cur=n;$('say').textContent=t;$('share').hidden=false};
 cells.forEach((b,i)=>b.addEventListener('click',()=>{
   calm();const before=rows().length;
   done=done.includes(i)?done.filter(n=>n!==i):[...done,i];draw();
-  if(rows().length>before){const all=done.length===15;$('wt').textContent=all?'The whole board!':'You got a bingo!';$('wp').textContent=(all?'Fifteen small, lovely things.':'Five small, lovely things.')+' Want more? The full pack has three boards and 90 challenges.';$('win').showModal()}
+  if(done.includes(i)){offer(i,`Done: ${items[i].toLowerCase()}.`);if(done.length===1)hit('first-square')}
+  if(rows().length>before){hit('bingo');const all=done.length===15;$('wt').textContent=all?'The whole board!':'You got a bingo!';$('wp').textContent=(all?'Fifteen small, lovely things.':'Five small, lovely things.')+' Want more? The full pack has three boards and 90 challenges.';$('win').showModal()}
 }));
-$('choose').addEventListener('click',()=>{calm();const left=cells.map((_,i)=>i).filter(i=>!done.includes(i));if(!left.length){$('say').textContent='You did them all. Rest counts too.';return}const n=left[Math.floor(Math.random()*left.length)];cells[n].classList.add('pick');$('say').textContent=`Today's tiny thing: ${items[n].toLowerCase()}.`});
+$('choose').addEventListener('click',()=>{calm();const left=cells.map((_,i)=>i).filter(i=>!done.includes(i));if(!left.length){$('say').textContent='You did them all. Rest counts too.';return}const n=left[Math.floor(Math.random()*left.length)];cells[n].classList.add('pick');offer(n,`Today's tiny thing: ${items[n].toLowerCase()}.`);hit('pick-one')});
 $('reset').addEventListener('click',()=>{if(!sure){calm();sure=true;$('reset').textContent='Yes, clear it';$('say').textContent='Clear every square?';return}done=[];calm();draw();$('say').textContent='Fresh board. Welcome back.'});
+const lines=(c,t,w)=>{const o=[];let l='';for(const x of t.split(' ')){const y=l?l+' '+x:x;if(l&&c.measureText(y).width>w){o.push(l);l=x}else l=y}return[...o,l]};
+const cherry=(c,x,y,k,flip)=>{c.save();c.translate(x,y);c.scale(flip?-k:k,k);c.lineCap='round';c.lineWidth=3;c.strokeStyle='#6d8147';c.stroke(new Path2D('M46 8C32 20 22 32 20 48M46 8c4 12 8 20 14 32'));c.fillStyle='#7b9152';c.fill(new Path2D('M46 8C34-2 18 2 8 14c14 6 28 4 38-6z'));for(const[a,b,f]of[[20,56,'#a01c3c'],[60,50,'#8c1532']]){c.fillStyle=f;c.beginPath();c.arc(a,b,16,0,7);c.fill()}c.strokeStyle='#f3b3c0';c.stroke(new Path2D('M11 53a10 10 0 0 1 7-8M51 47a10 10 0 0 1 7-8'));c.restore()};
+const make=async(top,big,end)=>{
+  const P='"Playfair Display",Georgia,serif',F='Figtree,system-ui,sans-serif';
+  try{await Promise.race([Promise.all([`500 100px ${P}`,`italic 500 60px ${P}`,`600 40px ${F}`].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2000))])}catch(e){}
+  const v=document.createElement('canvas');v.width=1080;v.height=1350;const c=v.getContext('2d');
+  c.fillStyle='#fbdde1';c.fillRect(0,0,1080,1350);
+  c.fillStyle='#fffcf7';c.strokeStyle='#d58b9b';c.lineWidth=3;c.beginPath();c.roundRect(70,70,940,1210,56);c.fill();c.stroke();
+  cherry(c,130,130,2.1);cherry(c,950,130,2.1,true);
+  c.textAlign='center';c.fillStyle='#4a0714';c.font=`italic 500 54px ${P}`;c.fillText('PuckyPlanners',540,215);
+  c.fillStyle='#a01c3c';c.font=`600 42px ${F}`;c.fillText(top,540,400);
+  let z=126,l;do{z-=6;c.font=`500 ${z}px ${P}`;l=lines(c,big,800)}while(z>60&&l.length*z*1.14>470);
+  c.fillStyle='#4a0714';const h=z*1.14,y=690-(l.length-1)*h/2+z*.33;l.forEach((t,i)=>c.fillText(t,540,y+i*h));
+  c.fillStyle='#a01c3c';c.font=`italic 500 58px ${P}`;c.fillText(end,540,1035);
+  c.fillStyle='#4a0714';c.beginPath();c.roundRect(190,1110,700,96,48);c.fill();
+  c.fillStyle='#fff';c.font=`600 38px ${F}`;c.fillText('puckyplanners.github.io',540,1171);
+  return new Promise(r=>v.toBlob(r,'image/png'))};
+const open=async(top,big,end,text,alt)=>{
+  const me=++job;words=text;file=null;$('pic').removeAttribute('src');$('pic').alt=alt;$('send').hidden=true;$('save').hidden=true;$('note').textContent='';
+  $('threads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(text);$('card').showModal();hit('share-open');
+  const b=await make(top,big,end);if(me!==job||!b)return;
+  file=new File([b],'puckyplanners-bingo.png',{type:'image/png'});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);
+  $('pic').src=url;$('save').href=url;$('save').hidden=false;
+  try{$('send').hidden=!navigator.canShare?.({files:[file]})}catch(e){}};
+$('share').addEventListener('click',()=>{const t=items[cur];open('My tiny thing today',t,"What's yours?",`My tiny thing today: ${t.toLowerCase()} \u{1F352} What's yours? ${SITE}`,`Card: my tiny thing today, ${t.toLowerCase()}`)});
+$('brag').addEventListener('click',()=>{$('win').close();const all=done.length===15;open('Self-care bingo',all?'I finished the whole board!':'I got a bingo!','Your turn?',`${all?'I finished my whole self-care bingo board':'I got a self-care bingo'} \u{1F352} Your turn? ${SITE}`,'Card: I got a self-care bingo')});
+$('send').addEventListener('click',async()=>{try{await navigator.share({files:[file],text:words});hit('share-sent')}catch(e){if(e.name!=='AbortError')$('note').textContent='Sharing did not open here. Try Download instead.'}});
+$('save').addEventListener('click',()=>hit('share-download'));
+$('threads').addEventListener('click',()=>hit('share-threads'));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(words);$('note').textContent='Copied, link included.';hit('share-copy')}catch(e){$('note').textContent=words}});
+$('shut').addEventListener('click',()=>$('card').close());
 $('stay').addEventListener('click',()=>$('win').close());
 draw();
 }
